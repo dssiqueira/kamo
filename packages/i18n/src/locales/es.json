@@ -738,9 +738,16 @@
     "actionTitlePaused": "En pausa. Haz clic para detener y guardar",
     "barTitle": "Kamo · Grabando",
     "language": {
-      "body": "Puedes cambiarlo cuando quieras en la página Todos los proyectos.",
+      "body": "Puedes cambiarlo cuando quieras en los ajustes de Kamo, en el engranaje de su ventana emergente.",
       "sameAsBrowser": "El mismo que tu navegador",
       "browser": "Idioma del navegador ({language})"
+    },
+    "settings": {
+      "back": "Volver",
+      "noShortcut": "Sin atajo",
+      "shortcutHint": "Chrome guarda los atajos de las extensiones en su propia página, donde puedes cambiar este.",
+      "sourceCode": "Código fuente en GitHub",
+      "reportProblem": "Informar de un problema"
     }
   },
   "menu": {

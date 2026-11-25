@@ -3,6 +3,7 @@
 import { formatProjectDate, resolveLocale } from '@kamo/i18n'
 import {
   ExtensionPopup,
+  systemLanguage,
   useLocale,
   useT,
   type PopupPhase,
@@ -20,7 +21,14 @@ import {
   type DeviceOption,
 } from '../shared/devices.ts'
 import { boot } from '../shared/boot.tsx'
-import { DESKTOP_DOWNLOAD_URL } from '../shared/links.ts'
+import { ISSUES_URL } from '../shared/diagnostics.ts'
+import {
+  loadLanguageSetting,
+  onLanguageChange,
+  saveLanguageSetting,
+  type LanguageSetting,
+} from '../shared/language.ts'
+import { DESKTOP_DOWNLOAD_URL, SHORTCUTS_PAGE, SOURCE_URL } from '../shared/links.ts'
 import {
   POPUP_PORT,
   STOP_COMMAND,
@@ -239,7 +247,29 @@ function useLowSpace(): boolean {
 
 /** Opens an extension page in a new tab and closes the popup. */
 function openPage(path: string): void {
-  void chrome.tabs.create({ url: chrome.runtime.getURL(path) }).then(() => window.close())
+  openUrl(chrome.runtime.getURL(path))
+}
+
+/** Opens an address in a new tab and closes the popup. */
+function openUrl(url: string): void {
+  void chrome.tabs.create({ url }).then(() => window.close())
+}
+
+/** The stored language choice, kept in step with changes made on other extension pages. */
+function useLanguageSetting(): [LanguageSetting, (setting: LanguageSetting) => void] {
+  const [language, setLanguage] = useState<LanguageSetting>('system')
+  useEffect(() => {
+    const read = () => void loadLanguageSetting().then((setting) => setting && setLanguage(setting))
+    read()
+    onLanguageChange(read)
+  }, [])
+  return [
+    language,
+    (setting) => {
+      setLanguage(setting)
+      void saveLanguageSetting(setting)
+    },
+  ]
 }
 
 function Popup() {
@@ -250,6 +280,7 @@ function Popup() {
   const state = useBackgroundState()
   const tab = useActiveTab()
   const stopShortcut = useStopShortcut()
+  const [language, setLanguage] = useLanguageSetting()
   const [preferences, setPreferences] = useState<Preferences>(DEFAULT_PREFERENCES)
   const devices = useDevices()
   // The preview is only for choosing: it closes once a recording starts.
@@ -386,6 +417,18 @@ function Popup() {
       onOpenProject={(projectId) => openPage(editorPath(projectId))}
       onOpenAllProjects={() => openPage(PROJECTS_PAGE)}
       lowSpace={lowSpace}
+      settings={{
+        language: {
+          value: language,
+          browser: systemLanguage(navigator.languages),
+          onChange: setLanguage,
+        },
+        version: chrome.runtime.getManifest().version,
+        onChangeShortcut: () => openUrl(SHORTCUTS_PAGE),
+        desktopAppUrl: DESKTOP_DOWNLOAD_URL,
+        sourceUrl: SOURCE_URL,
+        onReportProblem: () => openUrl(ISSUES_URL),
+      }}
     />
   )
 }

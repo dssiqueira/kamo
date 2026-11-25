@@ -738,9 +738,16 @@
     "actionTitlePaused": "已暂停。单击停止并保存",
     "barTitle": "Kamo · 正在录制",
     "language": {
-      "body": "之后随时可以在“全部项目”页面更改。",
+      "body": "之后随时可以在 Kamo 弹出窗口的齿轮（设置）里更改。",
       "sameAsBrowser": "与你的浏览器相同",
       "browser": "浏览器语言（{language}）"
+    },
+    "settings": {
+      "back": "返回",
+      "noShortcut": "未设置",
+      "shortcutHint": "Chrome 在专门的页面管理扩展程序快捷键，可以在那里更改这个快捷键。",
+      "sourceCode": "GitHub 上的源代码",
+      "reportProblem": "报告问题"
     }
   },
   "menu": {

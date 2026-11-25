@@ -738,9 +738,16 @@
     "actionTitlePaused": "一時停止中。クリックで停止して保存",
     "barTitle": "Kamo · 録画中",
     "language": {
-      "body": "あとから「すべてのプロジェクト」ページでいつでも変更できます。",
+      "body": "あとからポップアップの歯車アイコン（Kamo の設定）でいつでも変更できます。",
       "sameAsBrowser": "ブラウザと同じ",
       "browser": "ブラウザの言語（{language}）"
+    },
+    "settings": {
+      "back": "戻る",
+      "noShortcut": "未設定",
+      "shortcutHint": "拡張機能のショートカットは Chrome の専用ページで管理されています。そこで変更できます。",
+      "sourceCode": "GitHub のソースコード",
+      "reportProblem": "問題を報告"
     }
   },
   "menu": {

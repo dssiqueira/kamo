@@ -738,9 +738,16 @@
     "actionTitlePaused": "Pausiert. Klicken zum Beenden und Speichern",
     "barTitle": "Kamo · Aufnahme",
     "language": {
-      "body": "Du kannst sie jederzeit auf der Seite „Alle Projekte“ ändern.",
+      "body": "Du kannst sie jederzeit in den Einstellungen von Kamo ändern, über das Zahnrad im Pop-up.",
       "sameAsBrowser": "Wie in deinem Browser",
       "browser": "Browsersprache ({language})"
+    },
+    "settings": {
+      "back": "Zurück",
+      "noShortcut": "Nicht festgelegt",
+      "shortcutHint": "Chrome verwaltet Tastenkürzel für Erweiterungen auf einer eigenen Seite. Dort kannst du dieses ändern.",
+      "sourceCode": "Quellcode auf GitHub",
+      "reportProblem": "Problem melden"
     }
   },
   "menu": {

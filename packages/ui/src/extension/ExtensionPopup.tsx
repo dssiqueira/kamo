@@ -1,8 +1,9 @@
-// The extension popup (flows.md → Chrome extension → Popup, 360px wide). It knows nothing about
-// Chrome: the extension passes the state in and gets the user's choices back (rule 1).
+// The extension popup (flows.md → Chrome extension → Popup, 600px wide, never scrolls). It
+// knows nothing about Chrome: the extension passes the state in and gets the choices back (rule 1).
 //
-// Hierarchy: small mascot + the tab to record → Record → microphone, tab sound and camera →
-// latest projects. While recording it becomes the control: timecode, pause, stop.
+// Hierarchy: small mascot + the tab to record + the settings gear → Record → microphone, tab
+// sound and camera → latest projects. While recording it becomes the control: timecode, pause,
+// stop. The gear swaps the view for the settings (language, shortcut, About).
 import { formatDate, formatDuration, formatTimecode, resolveLocale } from '@kamo/i18n'
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { CameraPreview, type CameraOption } from '../home/CameraSource.tsx'
@@ -15,8 +16,9 @@ import {
 import { useLocale, useT } from '../i18n.tsx'
 import { GazingMascot } from '../mascot/GazingMascot.tsx'
 import { FOCUS_RING, IconButton, Switch } from '../primitives/controls.tsx'
-import { CloseIcon, PauseIcon, PlayIcon, StopIcon } from '../primitives/icons.tsx'
+import { CloseIcon, GearIcon, PauseIcon, PlayIcon, StopIcon } from '../primitives/icons.tsx'
 import { DesktopAppCard } from './DesktopAppCard.tsx'
+import { PopupSettings, type PopupSettingsProps } from './PopupSettings.tsx'
 import type { RecordingClock } from '../recording/RecordingBar.tsx'
 import { useSpring } from '../motion/useSpring.ts'
 
@@ -104,13 +106,38 @@ export interface ExtensionPopupProps {
   onOpenAllProjects?: (() => void) | undefined
   /** The browser is almost out of space: warn before recording (E-03). */
   lowSpace?: boolean | undefined
+  /** The gear's settings view (language, shortcut, About). Omitted: no gear. */
+  settings?: Omit<PopupSettingsProps, 'onBack' | 'stopShortcut'> | undefined
 }
 
 export function ExtensionPopup(props: ExtensionPopupProps) {
   const { phase } = props
+  const t = useT()
+  const [showSettings, setShowSettings] = useState(false)
+  const main = 'flex w-[600px] flex-col gap-md bg-background p-md font-sans text-on-surface'
+  if (showSettings && props.settings) {
+    return (
+      <main className={main}>
+        <PopupSettings
+          {...props.settings}
+          stopShortcut={props.stopShortcut}
+          onBack={() => setShowSettings(false)}
+        />
+      </main>
+    )
+  }
   return (
-    <main className="flex w-[360px] flex-col gap-md bg-background p-md font-sans text-on-surface">
-      <Header tab={props.tab} />
+    <main className={main}>
+      <Header
+        tab={props.tab}
+        gear={
+          props.settings && (
+            <IconButton label={t('settings.open')} onClick={() => setShowSettings(true)}>
+              <GearIcon size={18} />
+            </IconButton>
+          )
+        }
+      />
       {props.notices.length > 0 && (
         <Notices notices={props.notices} onDismiss={props.onDismissNotices} />
       )}
@@ -134,92 +161,113 @@ export function ExtensionPopup(props: ExtensionPopupProps) {
   )
 }
 
-function Header({ tab }: { tab: PopupTab | null }) {
+function Header({ tab, gear }: { tab: PopupTab | null; gear?: ReactNode }) {
   const t = useT()
   return (
     <header className="flex items-center gap-sm">
       <GazingMascot size={36} />
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <span className="text-label text-on-surface-muted">{t('extension.popup.tabToRecord')}</span>
         <span className="truncate text-title" title={tab?.title}>
           {tab?.title || ' '}
         </span>
       </div>
+      {gear}
     </header>
   )
 }
 
 function Ready(props: ExtensionPopupProps) {
-  const t = useT()
   const recordable = props.tab?.recordable ?? false
+  // Two columns, so the popup fits Chrome's 600px height cap without scrolling: what to record
+  // on the left, what was recorded on the right.
   return (
-    <>
-      <div className="flex flex-col gap-sm">
-        <button
-          type="button"
-          disabled={!recordable}
-          onClick={props.onRecord}
-          aria-describedby={recordable ? undefined : 'unrecordable'}
-          className={`flex items-center justify-center gap-sm rounded-md bg-primary px-[20px] py-[12px] text-title text-on-primary transition-colors duration-[120ms] hover:bg-[#97CB90] disabled:opacity-50 disabled:hover:bg-primary ${FOCUS_RING}`}
-        >
-          <span aria-hidden className="size-[10px] rounded-full bg-recording" />
-          {t('extension.popup.record')}
-        </button>
-        {props.tab && !recordable && (
-          <p id="unrecordable" className="text-label text-on-surface-muted">
-            {t('extension.popup.unrecordable')}
-          </p>
-        )}
-        {props.lowSpace && (
-          <p role="alert" className="text-label text-warning">
-            {t('extension.popup.lowSpace')}
-          </p>
+    <div className="grid grid-cols-2 items-start gap-md">
+      <div className="flex min-w-0 flex-col gap-md">
+        <RecordBlock {...props} recordable={recordable} />
+        <Devices {...props} />
+      </div>
+      <div className="flex min-w-0 flex-col gap-md">
+        <InterruptedRecordings
+          recordings={props.interrupted}
+          onRecover={props.onRecover}
+          onDiscard={props.onDiscard}
+          discardTo="deletion"
+        />
+        <Recent
+          projects={props.recent}
+          onOpen={props.onOpenProject}
+          onOpenAll={props.onOpenAllProjects}
+        />
+        {/* Transcription and captions are desktop-only: a friendly card, never a nag. */}
+        {props.desktopAppUrl && (
+          <DesktopAppCard url={props.desktopAppUrl} onDismiss={props.onDismissDesktopApp} />
         )}
       </div>
-      <div className="flex flex-col gap-sm rounded-lg bg-surface p-md">
-        <Switch
-          label={t('home.audio.microphone')}
-          checked={props.microphone}
-          onChange={props.onMicrophoneChange}
-        />
-        {props.microphone && props.microphones.length > 1 && (
-          <DeviceSelect
-            label={t('home.audio.chooseMicrophone')}
-            defaultLabel={t('home.audio.defaultMicrophone')}
-            nameOf={(index) => t('home.audio.microphoneName', { index })}
-            options={props.microphones}
-            value={props.microphoneId}
-            onChange={props.onMicrophoneSelect}
-          />
-        )}
-        <Switch
-          label={t('extension.popup.tabSound')}
-          checked={props.tabAudio}
-          onChange={props.onTabAudioChange}
-        />
-        <Switch
-          label={t('home.camera.title')}
-          checked={props.camera}
-          onChange={props.onCameraChange}
-        />
-        {props.camera && <CameraRow {...props} />}
-      </div>
-      <InterruptedRecordings
-        recordings={props.interrupted}
-        onRecover={props.onRecover}
-        onDiscard={props.onDiscard}
-        discardTo="deletion"
-      />
-      <Recent
-        projects={props.recent}
-        onOpen={props.onOpenProject}
-        onOpenAll={props.onOpenAllProjects}
-      />
-      {/* Transcription and captions are desktop-only: a friendly card, never a nag. */}
-      {props.desktopAppUrl && (
-        <DesktopAppCard url={props.desktopAppUrl} onDismiss={props.onDismissDesktopApp} />
+    </div>
+  )
+}
+
+function RecordBlock(props: ExtensionPopupProps & { recordable: boolean }) {
+  const t = useT()
+  const { recordable } = props
+  return (
+    <div className="flex flex-col gap-sm">
+      <button
+        type="button"
+        disabled={!recordable}
+        onClick={props.onRecord}
+        aria-describedby={recordable ? undefined : 'unrecordable'}
+        className={`flex items-center justify-center gap-sm rounded-md bg-primary px-[20px] py-[12px] text-title text-on-primary transition-colors duration-[120ms] hover:bg-[#97CB90] disabled:opacity-50 disabled:hover:bg-primary ${FOCUS_RING}`}
+      >
+        <span aria-hidden className="size-[10px] rounded-full bg-recording" />
+        {t('extension.popup.record')}
+      </button>
+      {props.tab && !recordable && (
+        <p id="unrecordable" className="text-label text-on-surface-muted">
+          {t('extension.popup.unrecordable')}
+        </p>
       )}
-    </>
+      {props.lowSpace && (
+        <p role="alert" className="text-label text-warning">
+          {t('extension.popup.lowSpace')}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function Devices(props: ExtensionPopupProps) {
+  const t = useT()
+  return (
+    <div className="flex flex-col gap-sm rounded-lg bg-surface p-md">
+      <Switch
+        label={t('home.audio.microphone')}
+        checked={props.microphone}
+        onChange={props.onMicrophoneChange}
+      />
+      {props.microphone && props.microphones.length > 1 && (
+        <DeviceSelect
+          label={t('home.audio.chooseMicrophone')}
+          defaultLabel={t('home.audio.defaultMicrophone')}
+          nameOf={(index) => t('home.audio.microphoneName', { index })}
+          options={props.microphones}
+          value={props.microphoneId}
+          onChange={props.onMicrophoneSelect}
+        />
+      )}
+      <Switch
+        label={t('extension.popup.tabSound')}
+        checked={props.tabAudio}
+        onChange={props.onTabAudioChange}
+      />
+      <Switch
+        label={t('home.camera.title')}
+        checked={props.camera}
+        onChange={props.onCameraChange}
+      />
+      {props.camera && <CameraRow {...props} />}
+    </div>
   )
 }
 

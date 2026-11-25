@@ -10,7 +10,8 @@ Full notes: [docs/releases/v0.2.1.md](docs/releases/v0.2.1.md).
 - The Mac app, for Apple silicon: whole screen, a window or a selection, with the microphone and the computer's sound, and *Start recording* in the Dock menu. It asks only for Screen Recording (and the microphone or camera when turned on): clicks are read without Input Monitoring, and its icon follows macOS's shape.
 
 ### Changed
-- Chrome extension (coming soon): choose its language on the welcome page the first time, or later in the language menu on the All projects page; it follows the browser's language until then.
+- Chrome extension (coming soon): choose its language on the welcome page the first time, or later in the settings; it follows the browser's language until then.
+- Chrome extension (coming soon): the popup is wider, in two columns, and never scrolls. A gear opens its settings: language, the stop shortcut and About.
 - The selection frame shows clearer resize marks: squares on the corners and short bars in the middle of each side.
 - While a selection records, the recording bar sits just outside it (under it, or above when there is no room) instead of over its edge.
 

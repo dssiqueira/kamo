@@ -738,9 +738,16 @@
     "actionTitlePaused": "En pause. Cliquez pour arrêter et enregistrer",
     "barTitle": "Kamo · Enregistrement",
     "language": {
-      "body": "Vous pourrez la changer à tout moment sur la page « Tous les projets ».",
+      "body": "Vous pourrez la changer à tout moment dans les réglages de Kamo, via la roue dentée de sa fenêtre.",
       "sameAsBrowser": "Comme votre navigateur",
       "browser": "Langue du navigateur ({language})"
+    },
+    "settings": {
+      "back": "Retour",
+      "noShortcut": "Aucun",
+      "shortcutHint": "Chrome gère les raccourcis des extensions sur sa propre page, où vous pouvez changer celui-ci.",
+      "sourceCode": "Code source sur GitHub",
+      "reportProblem": "Signaler un problème"
     }
   },
   "menu": {

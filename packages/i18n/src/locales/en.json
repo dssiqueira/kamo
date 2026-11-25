@@ -738,9 +738,16 @@
     "actionTitlePaused": "Paused. Click to stop and save",
     "barTitle": "Kamo · Recording",
     "language": {
-      "body": "You can change it any time on the All projects page.",
+      "body": "You can change it any time in Kamo's settings, the gear in its popup.",
       "sameAsBrowser": "Same as your browser",
       "browser": "Browser language ({language})"
+    },
+    "settings": {
+      "back": "Back",
+      "noShortcut": "Not set",
+      "shortcutHint": "Chrome keeps extension shortcuts on its own page, where you can change this one.",
+      "sourceCode": "Source code on GitHub",
+      "reportProblem": "Report a problem"
     }
   },
   "menu": {

@@ -738,9 +738,16 @@
     "actionTitlePaused": "Pausado. Clique para parar e salvar",
     "barTitle": "Kamo · Gravando",
     "language": {
-      "body": "Dá para trocar quando quiser na página Todos os projetos.",
+      "body": "Dá para trocar quando quiser nas configurações do Kamo, na engrenagem do popup.",
       "sameAsBrowser": "Igual ao do seu navegador",
       "browser": "Idioma do navegador ({language})"
+    },
+    "settings": {
+      "back": "Voltar",
+      "noShortcut": "Sem atalho",
+      "shortcutHint": "O Chrome guarda os atalhos das extensões numa página própria, onde dá para trocar este.",
+      "sourceCode": "Código-fonte no GitHub",
+      "reportProblem": "Relatar um problema"
     }
   },
   "menu": {

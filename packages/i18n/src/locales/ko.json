@@ -738,9 +738,16 @@
     "actionTitlePaused": "일시 정지됨. 클릭하면 중지하고 저장",
     "barTitle": "Kamo · 녹화 중",
     "language": {
-      "body": "‘모든 프로젝트’ 페이지에서 언제든 바꿀 수 있어요.",
+      "body": "팝업의 톱니바퀴(Kamo 설정)에서 언제든 바꿀 수 있어요.",
       "sameAsBrowser": "브라우저와 같게",
       "browser": "브라우저 언어({language})"
+    },
+    "settings": {
+      "back": "뒤로",
+      "noShortcut": "설정 안 됨",
+      "shortcutHint": "확장 프로그램 단축키는 Chrome의 전용 페이지에서 관리돼요. 거기서 바꿀 수 있어요.",
+      "sourceCode": "GitHub의 소스 코드",
+      "reportProblem": "문제 신고"
     }
   },
   "menu": {

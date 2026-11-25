@@ -40,6 +40,7 @@ export { CornerDecor } from './decor/Decor.tsx'
 // Chrome extension screens (E-01): the popup and the microphone permission page.
 export { ExtensionPopup } from './extension/ExtensionPopup.tsx'
 export type { PopupPhase, PopupProject, PopupTab } from './extension/ExtensionPopup.tsx'
+export type { PopupSettingsProps } from './extension/PopupSettings.tsx'
 export { DevicePermission } from './extension/DevicePermission.tsx'
 export { DesktopAppProvider } from './extension/DesktopAppCard.tsx'
 // Extension pages (E-03, E-05): All projects, the welcome tab, notices over the editor.

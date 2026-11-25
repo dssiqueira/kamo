@@ -3,3 +3,9 @@
 
 /** Kamo desktop downloads (transcription and captions live there). The site replaces it later. */
 export const DESKTOP_DOWNLOAD_URL = 'https://github.com/dssiqueira/kamo/releases'
+
+/** Kamo's source code (About, in the popup's settings). */
+export const SOURCE_URL = 'https://github.com/dssiqueira/kamo'
+
+/** Chrome's own page for extension shortcuts; only Chrome can change them. */
+export const SHORTCUTS_PAGE = 'chrome://extensions/shortcuts'

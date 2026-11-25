@@ -101,7 +101,7 @@ The cloud MCP server lives in the private repository `kamo-cloud`. On the user's
 
 ## Languages
 - **Desktop:** system language (`app.getLocale()`), with manual override
-- **Extension:** browser language, with manual override: the welcome page starts with the language screen, and the All projects page has a language menu (`kamo.language` in `chrome.storage.local`, `'system'` or a locale; every open extension page switches at once). The store name, description and toolbar tooltip come from `_locales/<language>/messages.json`, which only Chrome's own language picks
+- **Extension:** browser language, with manual override: the welcome page starts with the language screen, and the popup's settings (the gear) and the All projects page have a language menu (`kamo.language` in `chrome.storage.local`, `'system'` or a locale; every open extension page switches at once). The store name, description and toolbar tooltip come from `_locales/<language>/messages.json`, which only Chrome's own language picks
 - **Site and LPs:** in the `kamo-site` repository (per-language routes and `hreflang`)
 - **Kamo Cloud web app:** in the `kamo-cloud` repository (profile or browser language)
 - **Cloud emails** (magic link, code, billing): in the language saved in the profile
