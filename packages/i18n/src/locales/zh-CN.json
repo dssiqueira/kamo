@@ -746,6 +746,7 @@
       "back": "返回",
       "noShortcut": "未设置",
       "shortcutHint": "Chrome 在专门的页面管理扩展程序快捷键，可以在那里更改这个快捷键。",
+      "website": "官方网站",
       "sourceCode": "GitHub 上的源代码",
       "reportProblem": "报告问题"
     }

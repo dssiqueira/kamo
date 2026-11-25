@@ -746,6 +746,7 @@
       "back": "Voltar",
       "noShortcut": "Sem atalho",
       "shortcutHint": "O Chrome guarda os atalhos das extensões numa página própria, onde dá para trocar este.",
+      "website": "Site oficial",
       "sourceCode": "Código-fonte no GitHub",
       "reportProblem": "Relatar um problema"
     }

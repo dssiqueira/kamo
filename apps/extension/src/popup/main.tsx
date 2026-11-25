@@ -28,7 +28,7 @@ import {
   saveLanguageSetting,
   type LanguageSetting,
 } from '../shared/language.ts'
-import { DESKTOP_DOWNLOAD_URL, SHORTCUTS_PAGE, SOURCE_URL } from '../shared/links.ts'
+import { DESKTOP_DOWNLOAD_URL, SHORTCUTS_PAGE, SITE_URL, SOURCE_URL } from '../shared/links.ts'
 import {
   POPUP_PORT,
   STOP_COMMAND,
@@ -425,6 +425,7 @@ function Popup() {
         },
         version: chrome.runtime.getManifest().version,
         onChangeShortcut: () => openUrl(SHORTCUTS_PAGE),
+        siteUrl: SITE_URL,
         desktopAppUrl: DESKTOP_DOWNLOAD_URL,
         sourceUrl: SOURCE_URL,
         onReportProblem: () => openUrl(ISSUES_URL),

@@ -746,6 +746,7 @@
       "back": "뒤로",
       "noShortcut": "설정 안 됨",
       "shortcutHint": "확장 프로그램 단축키는 Chrome의 전용 페이지에서 관리돼요. 거기서 바꿀 수 있어요.",
+      "website": "공식 사이트",
       "sourceCode": "GitHub의 소스 코드",
       "reportProblem": "문제 신고"
     }

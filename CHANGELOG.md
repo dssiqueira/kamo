@@ -11,7 +11,7 @@ Full notes: [docs/releases/v0.2.1.md](docs/releases/v0.2.1.md).
 
 ### Changed
 - Chrome extension (coming soon): choose its language on the welcome page the first time, or later in the settings; it follows the browser's language until then.
-- Chrome extension (coming soon): the popup is wider, in two columns, and never scrolls. A gear opens its settings: language, the stop shortcut and About.
+- Chrome extension (coming soon): the popup is wider, in two columns, and never scrolls. A gear opens its settings: language, the stop shortcut and About, with the version and a link to the official site.
 - The selection frame shows clearer resize marks: squares on the corners and short bars in the middle of each side.
 - While a selection records, the recording bar sits just outside it (under it, or above when there is no room) instead of over its edge.
 

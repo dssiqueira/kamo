@@ -14,7 +14,7 @@ export interface LanguageSelectProps {
   /** The browser's language when Kamo speaks it; undefined shows English on that row. */
   browser: Locale | undefined
   onChange(setting: LanguageSetting): void
-  /** Label above a full-width menu (narrow places, like the popup's settings). */
+  /** A full-width menu whose card already titles it (the popup's settings): the label is for screen readers only. */
   stacked?: boolean | undefined
 }
 
@@ -22,8 +22,8 @@ export function LanguageSelect({ value, browser, onChange, stacked = false }: La
   const t = useT()
   const id = useId()
   return (
-    <div className={stacked ? 'flex flex-col gap-xs' : 'flex items-center gap-sm'}>
-      <label htmlFor={id} className="text-label text-on-surface-muted">
+    <div className={stacked ? 'flex' : 'flex items-center gap-sm'}>
+      <label htmlFor={id} className={stacked ? 'sr-only' : 'text-label text-on-surface-muted'}>
         {t('settings.language.title')}
       </label>
       <select

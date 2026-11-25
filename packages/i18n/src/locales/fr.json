@@ -746,6 +746,7 @@
       "back": "Retour",
       "noShortcut": "Aucun",
       "shortcutHint": "Chrome gère les raccourcis des extensions sur sa propre page, où vous pouvez changer celui-ci.",
+      "website": "Site officiel",
       "sourceCode": "Code source sur GitHub",
       "reportProblem": "Signaler un problème"
     }

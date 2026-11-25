@@ -1,11 +1,16 @@
 // The popup's settings view, behind the gear in its header (flows.md → Popup → Settings): the
-// language, the stop shortcut, the desktop app and About. Everything that is not recording lives
-// here, so the main view stays short. Knows nothing about Chrome (rule 1).
+// language, the stop shortcut and About (version, site, desktop app, source code). Everything that
+// is not recording lives here, so the main view stays short. Each card wears the same small
+// paper-cut scene as its section in the desktop Settings. Knows nothing about Chrome (rule 1).
 import type { ReactNode } from 'react'
 import { useT } from '../i18n.tsx'
+import { Mascot } from '../mascot/Mascot.tsx'
 import { FOCUS_RING, IconButton } from '../primitives/controls.tsx'
 import { ArrowBackIcon, ExternalIcon } from '../primitives/icons.tsx'
+import { KeysArt, LanguageArt, OpenArt } from '../settings/illustrations.tsx'
 import { LanguageSelect, type LanguageSelectProps } from './LanguageSelect.tsx'
+
+const ART = 32
 
 export interface PopupSettingsProps {
   language: LanguageSelectProps
@@ -15,6 +20,8 @@ export interface PopupSettingsProps {
   stopShortcut?: string | undefined
   /** Opens the browser's own page for extension shortcuts. */
   onChangeShortcut(): void
+  /** Kamo's official site. */
+  siteUrl: string
   /** Where to get the desktop app; opened in a new tab by the user's click. */
   desktopAppUrl: string
   /** The project's source code. */
@@ -37,11 +44,11 @@ export function PopupSettings(props: PopupSettingsProps) {
 
       <div className="grid grid-cols-2 items-start gap-md">
         <div className="flex min-w-0 flex-col gap-md">
-          <Section>
+          <Section title={t('settings.language.title')} art={<LanguageArt size={ART} />}>
             <LanguageSelect {...props.language} stacked />
           </Section>
 
-          <Section title={t('settings.shortcuts.title')}>
+          <Section title={t('settings.shortcuts.title')} art={<KeysArt size={ART} />}>
             <div className="flex flex-col items-start gap-xs">
               <span className="text-body">{t('settings.shortcuts.stop')}</span>
               <span className="flex items-center gap-sm">
@@ -63,10 +70,22 @@ export function PopupSettings(props: PopupSettingsProps) {
           </Section>
         </div>
 
-        <Section title={t('settings.about.title')}>
-          <p className="text-body">{t('settings.about.version', { version: props.version })}</p>
+        <Section title={t('settings.about.title')} art={<OpenArt size={ART} />}>
+          <div className="flex items-center gap-sm">
+            <Mascot pose="icon" size={44} className="shrink-0" />
+            <div className="flex min-w-0 flex-col items-start gap-[2px]">
+              <span className="text-title">{t('app.name')}</span>
+              <span
+                data-testid="popup-version"
+                className="rounded-full bg-primary px-sm py-[1px] font-mono text-label text-on-primary"
+              >
+                {t('settings.updates.version', { version: props.version })}
+              </span>
+            </div>
+          </div>
           <p className="text-label text-on-surface-muted">{t('settings.about.license')}</p>
           <div className="flex flex-col items-start gap-xs pt-xs">
+            <LinkOut href={props.siteUrl}>{t('extension.settings.website')}</LinkOut>
             <LinkOut href={props.desktopAppUrl}>{t('extension.desktopCard.action')}</LinkOut>
             <LinkOut href={props.sourceUrl}>{t('extension.settings.sourceCode')}</LinkOut>
             <button
@@ -84,10 +103,13 @@ export function PopupSettings(props: PopupSettingsProps) {
   )
 }
 
-function Section({ title, children }: { title?: string; children: ReactNode }) {
+function Section({ title, art, children }: { title: string; art: ReactNode; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-sm rounded-lg bg-surface p-md">
-      {title && <h2 className="text-label text-on-surface-muted">{title}</h2>}
+      <div className="flex items-center justify-between gap-sm">
+        <h2 className="text-label text-on-surface-muted">{title}</h2>
+        {art}
+      </div>
       {children}
     </section>
   )

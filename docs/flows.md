@@ -121,7 +121,7 @@ Every section has the same shape: its title, a hero on a soft water tint (a smal
 
 ### Popup (600px wide, never scrolls)
 - **Hierarchy:** small mascot + name of the tab to be recorded + settings gear → two columns, so it fits Chrome's 600px popup height: on the left the Record button and the microphone, tab sound and camera toggles; on the right interrupted recordings, the latest 3 projects with the "All projects" link and the "Want captions?" card
-- **Settings (the gear):** replaces the popup's content, with a back arrow: language (the browser's or one pinned), the stop shortcut with "Change" (opens Chrome's own extension shortcuts page, the only place it can change), and About (version, MIT license, get the desktop app, source code, report a problem). Recording settings stay on the main view
+- **Settings (the gear):** replaces the popup's content, with a back arrow: language (the browser's or one pinned), the stop shortcut with "Change" (opens Chrome's own extension shortcuts page, the only place it can change), and About (Kamo's icon with the version in a badge, MIT license, the official site trykamo.com, get the desktop app, source code, report a problem). Each card wears the same paper-cut scene as its section in the desktop Settings. Recording settings stay on the main view
 - **States:**
   - normal tab: ready to record
   - tab that cannot be recorded (`chrome://`, Chrome Web Store): button disabled + "Chrome doesn't let you record this page"

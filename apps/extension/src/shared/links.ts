@@ -4,6 +4,9 @@
 /** Kamo desktop downloads (transcription and captions live there). The site replaces it later. */
 export const DESKTOP_DOWNLOAD_URL = 'https://github.com/dssiqueira/kamo/releases'
 
+/** Kamo's official site (About, in the popup's settings). */
+export const SITE_URL = 'https://trykamo.com'
+
 /** Kamo's source code (About, in the popup's settings). */
 export const SOURCE_URL = 'https://github.com/dssiqueira/kamo'
 

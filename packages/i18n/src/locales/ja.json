@@ -746,6 +746,7 @@
       "back": "戻る",
       "noShortcut": "未設定",
       "shortcutHint": "拡張機能のショートカットは Chrome の専用ページで管理されています。そこで変更できます。",
+      "website": "公式サイト",
       "sourceCode": "GitHub のソースコード",
       "reportProblem": "問題を報告"
     }
