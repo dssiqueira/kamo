@@ -34,6 +34,15 @@ export interface NewProject {
   audio?: { mic: boolean; system: boolean }
 }
 
+/**
+ * A browser tab's video already shows the browser's own cursor: Chrome draws it into tab
+ * capture and offers no way to leave it out. Drawing Kamo's cursor too would show two, so a
+ * tab recording starts with Kamo's cursor hidden (the editor's "Hide cursor" turns it back on).
+ */
+function defaultCursorFor(source: NewProject['source']): CursorSettings {
+  return source.kind === 'tab' ? { ...DEFAULT_CURSOR, hidden: true } : DEFAULT_CURSOR
+}
+
 export function createProject(input: NewProject): Project {
   return Project.parse({
     version: PROJECT_VERSION,
@@ -44,7 +53,7 @@ export function createProject(input: NewProject): Project {
     source: input.source,
     style: structuredClone(input.style ?? DEFAULT_STYLE),
     zooms: [],
-    cursor: structuredClone(input.cursor ?? DEFAULT_CURSOR),
+    cursor: structuredClone(input.cursor ?? defaultCursorFor(input.source)),
     webcam: null,
     captions: null,
     transcript: { status: 'none' },

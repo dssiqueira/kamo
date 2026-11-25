@@ -66,6 +66,13 @@ describe('createProject', () => {
     expect(project().cursor.size).toBe(DEFAULT_CURSOR.size)
   })
 
+  it("hides Kamo's cursor in a tab recording, whose video already has the browser's", () => {
+    const tab = createProject({ name: 'x', source: { ...source, kind: 'tab' }, durationMs: 5000 })
+    expect(tab.cursor.hidden).toBe(true)
+    expect(DEFAULT_CURSOR.hidden).toBe(false)
+    expect(project().cursor.hidden).toBe(false)
+  })
+
   it('generates an id when none is given', () => {
     const p = createProject({ name: 'x', source, durationMs: 5000 })
     expect(p.id).toMatch(/^[0-9a-f-]{36}$/)

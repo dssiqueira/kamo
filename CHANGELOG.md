@@ -13,6 +13,9 @@ Full notes: [docs/releases/v0.2.1.md](docs/releases/v0.2.1.md).
 - The selection frame shows clearer resize marks: squares on the corners and short bars in the middle of each side.
 - While a selection records, the recording bar sits just outside it (under it, or above when there is no room) instead of over its edge.
 
+### Fixed
+- Chrome extension (coming soon): a tab recording no longer shows two cursors. Chrome already draws its own cursor into the video, so Kamo's cursor starts hidden there (the editor's *Hide cursor* brings it back).
+
 ## [0.2.0] — 2026-11-10
 
 Full notes: [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).

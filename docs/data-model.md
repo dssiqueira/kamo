@@ -124,7 +124,7 @@ Cues are computed, never stored: each segment is wrapped into at most 2 lines (a
 | stiffness / damping | number | default 170 / 26 |
 | size | number | 1.0–3.0 |
 | clickRipple | boolean | default true |
-| hidden | boolean | hides the cursor in the whole video; default false |
+| hidden | boolean | hides the cursor in the whole video; default false, true for a tab recording (`source.kind: tab`), whose video already shows the browser's cursor |
 | autoHide | boolean | disappears after 3s still and comes back when moved; default true |
 
 ### ExportJob
