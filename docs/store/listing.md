@@ -3,7 +3,7 @@
 Name and short description come from `packages/i18n` (`extension.name`, `extension.description`,
 ≤ 132 characters) through `_locales/`. The long description below is pasted per language in the
 developer dashboard. Kamo speaks eight languages (D-021): English, Portuguese (Brazil), Spanish, German, French,
-Japanese, Korean and Simplified Chinese. German, French and Korean still need their long description.
+Japanese, Korean and Simplified Chinese.
 
 ## English (en)
 Record any browser tab and get a video that looks edited.
@@ -90,3 +90,56 @@ Kamo はクリックごとにズームし、タブをきれいな背景にのせ
 • すべてブラウザの中に保存: アップロードなし、トラッキングなし、オープンソース（MIT）
 
 画面全体やほかのアプリの録画、ローカルでの文字起こしと字幕には、無料の Kamo デスクトップアプリをどうぞ。
+
+## Deutsch (de)
+Nimm einen beliebigen Browser-Tab auf und erhalte ein Video, das wie geschnitten aussieht.
+
+Kamo zoomt bei jedem Klick hinein und legt deinen Tab auf einen schönen Hintergrund, so ist eine
+schnelle Aufnahme sofort bereit zum Teilen. Ohne Schnittkenntnisse, ohne Konto, kostenlos.
+
+• Nimm den aktuellen Tab mit seinem Ton, deinem Mikrofon und deiner Webcam auf
+• Automatischer Zoom bei jedem Klick, mit einer Kamera, die sich sanft bewegt
+• Kamo liest nur deine Klicks: nie die Tastatur, nie den Inhalt der Seite
+• Bearbeite im Browser: Zooms verschieben oder löschen, kürzen, Hintergrund, Abstand und Ecken ändern
+• Webcam-Blase oder geteilte Ansicht, 16:9, 1:1 und 9:16
+• Exportiere MP4 (und GIF) direkt in deine Downloads, ohne Wasserzeichen
+• In 8 Sprachen (English, Português, Español, Deutsch, Français, 日本語, 한국어, 简体中文): folgt deinem Browser, oder wähle eine in den Einstellungen
+• Alles bleibt in deinem Browser: kein Upload, kein Tracking, Open Source (MIT)
+
+Um den ganzen Bildschirm oder andere Apps aufzunehmen und für lokale Transkription und Untertitel,
+hol dir die kostenlose Kamo-Desktop-App.
+
+## Français (fr)
+Enregistrez n'importe quel onglet du navigateur et obtenez une vidéo qui semble montée.
+
+Kamo zoome à chaque clic et pose votre onglet sur un joli fond : un enregistrement rapide est prêt à
+partager. Sans savoir monter, sans compte, gratuit.
+
+• Enregistrez l'onglet actuel avec son son, votre micro et votre webcam
+• Zoom automatique à chaque clic, avec une caméra qui bouge en douceur
+• Kamo ne lit que vos clics : jamais le clavier, jamais le contenu de la page
+• Montez dans le navigateur : déplacez ou supprimez les zooms, coupez, changez le fond, les marges et les coins
+• Bulle de webcam ou écran partagé, 16:9, 1:1 et 9:16
+• Exportez en MP4 (et GIF) directement dans vos téléchargements, sans filigrane
+• En 8 langues (English, Português, Español, Deutsch, Français, 日本語, 한국어, 简体中文) : suit votre navigateur, ou choisissez-en une dans les réglages
+• Tout reste dans votre navigateur : aucun envoi, aucun pistage, open source (MIT)
+
+Pour enregistrer tout l'écran ou d'autres applications, et pour la transcription et les sous-titres en
+local, téléchargez l'application de bureau Kamo, gratuite.
+
+## 한국어 (ko)
+어떤 브라우저 탭이든 녹화하면 편집한 것 같은 영상이 나와요.
+
+Kamo는 클릭할 때마다 확대하고 탭을 예쁜 배경 위에 올려 줘요. 빠르게 녹화한 영상도 바로 공유할 수 있어요.
+편집 실력도, 계정도 필요 없고, 무료예요.
+
+• 현재 탭을 탭 소리, 마이크, 웹캠과 함께 녹화
+• 클릭할 때마다 자동 줌, 카메라는 부드럽게 움직여요
+• Kamo는 클릭만 읽어요: 키보드도, 페이지 내용도 절대 읽지 않아요
+• 브라우저에서 편집: 줌 이동·삭제, 자르기, 배경·여백·모서리 변경
+• 웹캠 버블 또는 분할 화면, 16:9, 1:1, 9:16
+• MP4(와 GIF)를 다운로드 폴더로 바로 내보내기, 워터마크 없음
+• 8개 언어 지원(English, Português, Español, Deutsch, Français, 日本語, 한국어, 简体中文): 브라우저 언어를 따르거나 설정에서 고를 수 있어요
+• 모든 것이 브라우저 안에 머물러요: 업로드 없음, 추적 없음, 오픈 소스(MIT)
+
+화면 전체나 다른 앱을 녹화하고, 로컬에서 받아쓰기와 자막을 만들려면 무료 Kamo 데스크톱 앱을 받아 보세요.

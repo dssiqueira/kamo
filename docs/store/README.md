@@ -6,7 +6,7 @@ and a person fills in the listing once in the developer dashboard.
 
 | File | What for |
 |---|---|
-| `listing.md` | Name, short and long description in every v0.2 language |
+| `listing.md` | Name, short and long description in all 8 languages |
 | `permissions.md` | The justification of each permission (the form's "Privacy practices" tab) |
 | `privacy.md` | Privacy policy text, linked from the listing |
 | this file | Package, screenshots plan and the submission checklist |
