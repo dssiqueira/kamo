@@ -736,7 +736,12 @@
     },
     "actionTitleRecording": "Grabando. Haz clic para detener",
     "actionTitlePaused": "En pausa. Haz clic para detener y guardar",
-    "barTitle": "Kamo · Grabando"
+    "barTitle": "Kamo · Grabando",
+    "language": {
+      "body": "Puedes cambiarlo cuando quieras en la página Todos los proyectos.",
+      "sameAsBrowser": "El mismo que tu navegador",
+      "browser": "Idioma del navegador ({language})"
+    }
   },
   "menu": {
     "file": "Archivo",

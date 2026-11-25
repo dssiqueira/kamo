@@ -736,7 +736,12 @@
     },
     "actionTitleRecording": "녹화 중. 클릭하면 중지",
     "actionTitlePaused": "일시 정지됨. 클릭하면 중지하고 저장",
-    "barTitle": "Kamo · 녹화 중"
+    "barTitle": "Kamo · 녹화 중",
+    "language": {
+      "body": "‘모든 프로젝트’ 페이지에서 언제든 바꿀 수 있어요.",
+      "sameAsBrowser": "브라우저와 같게",
+      "browser": "브라우저 언어({language})"
+    }
   },
   "menu": {
     "file": "파일",

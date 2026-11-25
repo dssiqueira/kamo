@@ -736,7 +736,12 @@
     },
     "actionTitleRecording": "Aufnahme läuft. Klicken zum Beenden",
     "actionTitlePaused": "Pausiert. Klicken zum Beenden und Speichern",
-    "barTitle": "Kamo · Aufnahme"
+    "barTitle": "Kamo · Aufnahme",
+    "language": {
+      "body": "Du kannst sie jederzeit auf der Seite „Alle Projekte“ ändern.",
+      "sameAsBrowser": "Wie in deinem Browser",
+      "browser": "Browsersprache ({language})"
+    }
   },
   "menu": {
     "file": "Ablage",

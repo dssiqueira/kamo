@@ -1,12 +1,13 @@
 // "All projects" in the extension (E-03, flows.md → Projects in the extension): the same list
 // as the desktop Home (ProjectList, playlists included), the space the projects take with the
 // 2GB warning, and the discreet notice that projects live in this browser. Its footer also has
-// "Copy diagnostics" (F-17), the extension's only help entry. Knows nothing about Chrome (rule 1).
+// "Copy diagnostics" (F-17), the extension's only help entry, and the header the language menu. Knows nothing about Chrome (rule 1).
 import { formatFileSize, resolveLocale } from '@kamo/i18n'
 import { useState } from 'react'
 import { ProjectList, type ProjectListProps } from '../home/ProjectList.tsx'
 import { useLocale, useT } from '../i18n.tsx'
 import { GazingMascot } from '../mascot/GazingMascot.tsx'
+import { LanguageSelect, type LanguageSelectProps } from './LanguageSelect.tsx'
 import { TextDialog } from '../settings/TextDialog.tsx'
 import type { ActionResult } from '../settings/types.ts'
 
@@ -27,6 +28,8 @@ export interface ExtensionProjectsProps {
   error?: string | null | undefined
   /** F-17: "Copy diagnostics" in the footer. Omitted: no button. */
   diagnostics?: ExtensionDiagnosticsProps
+  /** The language menu in the header. Omitted: none. */
+  language?: LanguageSelectProps | undefined
 }
 
 export function ExtensionProjects({
@@ -35,6 +38,7 @@ export function ExtensionProjects({
   warningBytes,
   error,
   diagnostics,
+  language,
 }: ExtensionProjectsProps) {
   const t = useT()
   const locale = resolveLocale([useLocale()])
@@ -46,14 +50,17 @@ export function ExtensionProjects({
         <header className="flex flex-wrap items-center gap-md">
           <GazingMascot size={48} />
           <h1 className="font-serif text-headline">{t('extension.projects.title')}</h1>
-          {usedBytes !== null && usedBytes > 0 && (
-            <span
-              data-testid="projects-storage"
-              className="ml-auto rounded-full bg-surface-raised px-md py-xs font-mono text-label text-on-surface-muted"
-            >
-              {t('extension.projects.storage', { size: formatFileSize(locale, usedBytes) })}
-            </span>
-          )}
+          <div className="ml-auto flex flex-wrap items-center gap-md">
+            {usedBytes !== null && usedBytes > 0 && (
+              <span
+                data-testid="projects-storage"
+                className="rounded-full bg-surface-raised px-md py-xs font-mono text-label text-on-surface-muted"
+              >
+                {t('extension.projects.storage', { size: formatFileSize(locale, usedBytes) })}
+              </span>
+            )}
+            {language && <LanguageSelect {...language} />}
+          </div>
         </header>
         {over && (
           <p role="alert" className="rounded-lg bg-surface p-md text-body text-warning">

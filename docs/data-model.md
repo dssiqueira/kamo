@@ -23,7 +23,7 @@ Global settings: `app-data/settings.json` (transcription: `autoTranscribe`, abse
 ### In the extension
 The project format is **the same** (same `project.json`, same files); only where it lives changes:
 - Projects live in the extension's **OPFS** (Origin Private File System), with the same folder structure
-- Settings in `chrome.storage.local`
+- Settings in `chrome.storage.local` (`kamo.preferences` for the recording choices, `kamo.language` for the UI language: `'system'` follows the browser, a locale pins it)
 - Kamo Cloud session in `chrome.storage.local` (the extension has no keychain; it stays isolated in the extension's storage)
 - Recorded video in `screen.mp4` (H.264, the desktop's name, key frame every 2s) where the browser records MP4, else `screen.webm` (VP9/VP8; also every recording made before D-037), with the tab sound inside it (Opus). A project has one or the other; the editor, export, recovery and "Open raw video" take whichever is there (D-037). The microphone goes in its own `audio.webm`, with its `offsetMs` in `project.json` like the desktop (D-027); `audio.m4a` and `system.m4a` do not exist in the extension. The webcam (A-03) is `webcam.mp4` as on the desktop, or `webcam.webm` where the browser cannot record MP4. The `core` reads both formats and export converts to MP4
 - Reference thumbnails in `frames/` in OPFS, captured by the offscreen document during recording

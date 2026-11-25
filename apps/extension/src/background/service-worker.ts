@@ -31,6 +31,7 @@ import { actionMode, actionSettings, type ActionMode } from './action-click.ts'
 import { BAR_PAGE, barBounds, planBar, type BarRecord } from './control-bar.ts'
 import { GAZE_ALARM, GAZE_PERIOD_MINUTES, gazeAlarmAction } from './gaze-alarm.ts'
 import { playGaze, setIdleIcon, setRecordingIcon } from './icon.ts'
+import { currentLocale, onLanguageChange } from '../shared/language.ts'
 
 const STATE_KEY = 'kamo.background'
 const OFFSCREEN_URL = 'offscreen.html'
@@ -176,12 +177,18 @@ async function syncGazeAlarm(phase: Session['phase']): Promise<void> {
   }
 }
 
+// Numbers on the badge and the countdown follow the extension's language (the toolbar tooltip
+// comes from _locales/, which only Chrome's own language picks).
+let uiLocale: string = navigator.language
+void currentLocale().then((locale) => (uiLocale = locale))
+onLanguageChange((locale) => (uiLocale = locale))
+
 async function updateAction(session: Session): Promise<void> {
   await syncGazeAlarm(session.phase).catch(() => undefined)
   await syncClickMode(session).catch(() => undefined)
   if (session.phase === 'recording') {
     const paused = session.clock.state === 'paused'
-    const text = formatBadge(session.clock.elapsedMs, chrome.i18n.getUILanguage())
+    const text = formatBadge(session.clock.elapsedMs, uiLocale)
     if (text !== lastBadge) {
       lastBadge = text
       await chrome.action.setBadgeText({ text })
@@ -245,7 +252,7 @@ async function toOffscreen(request: ToOffscreen): Promise<OffscreenResponse> {
 
 function countdownLook(value: number) {
   return {
-    label: new Intl.NumberFormat(chrome.i18n.getUILanguage()).format(value),
+    label: new Intl.NumberFormat(uiLocale).format(value),
     surface: colors.surface,
     text: colors['on-surface'],
     shadow: '0 8px 24px rgb(0 0 0 / 0.12)',

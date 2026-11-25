@@ -408,6 +408,7 @@ Edge-case status: the software-encoder fallback works, but its "slower" notice s
 **Acceptance criteria**
 - [x] On install, opens a welcome tab with Kamo, what the extension does and how to pin the icon to the toolbar
 - [x] Makes it clear in one line that the extension records tabs, and that full screen and other apps are in the desktop app, with a download link
+- [x] The welcome page starts with the language screen the first time, and the All projects page has a language menu; the choice applies to every extension page at once (`kamo.language`)
 - [x] No extension screen requires an account to record, edit or export (the account only appears to use Kamo Cloud) — there is no login code nor `identity` permission yet
 
 ---

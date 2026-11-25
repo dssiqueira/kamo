@@ -11,6 +11,8 @@ import {
 import { formatProjectDate, resolveLocale } from '@kamo/i18n'
 import {
   ExtensionProjects,
+  systemLanguage,
+  useLocale,
   useT,
   type BrokenProjectData,
   type PlaylistsProps,
@@ -18,6 +20,12 @@ import {
 } from '@kamo/ui'
 import { useCallback, useEffect, useState } from 'react'
 import { boot } from '../shared/boot.tsx'
+import {
+  loadLanguageSetting,
+  onLanguageChange,
+  saveLanguageSetting,
+  type LanguageSetting,
+} from '../shared/language.ts'
 import { editorPath } from '../shared/pages.ts'
 import { PROJECTS_WARNING_BYTES } from '../shared/storage-space.ts'
 import { OpfsProjectStore } from '../storage/opfs-store.ts'
@@ -79,6 +87,14 @@ function openEditor(projectId: string): void {
 
 function ProjectsPage() {
   const t = useT()
+  const uiLocale = useLocale()
+  const [language, setLanguage] = useState<LanguageSetting>('system')
+  useEffect(() => {
+    void loadLanguageSetting().then((setting) => setting && setLanguage(setting))
+    onLanguageChange(
+      () => void loadLanguageSetting().then((setting) => setting && setLanguage(setting)),
+    )
+  }, [])
   const [listing, setListing] = useState<Listing | null>(null)
   const [playlists, setPlaylists] = useState<Playlist[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -154,6 +170,14 @@ function ProjectsPage() {
       warningBytes={PROJECTS_WARNING_BYTES}
       error={error}
       diagnostics={{ load: collectDiagnostics, onCopy: copyDiagnostics, onOpenIssue: openIssue }}
+      language={{
+        value: language,
+        browser: systemLanguage(navigator.languages),
+        onChange: (setting) => {
+          setLanguage(setting)
+          void saveLanguageSetting(setting)
+        },
+      }}
       list={{
         projects: listing && playlists ? listing.projects : null,
         broken: listing?.broken ?? [],
@@ -169,7 +193,7 @@ function ProjectsPage() {
           run(() =>
             rebuildFromVideo(store, id, (date) =>
               t('project.defaultName', {
-                date: formatProjectDate(resolveLocale(navigator.languages), date),
+                date: formatProjectDate(resolveLocale([uiLocale]), date),
               }),
             ).then(() => openEditor(id)),
           ),

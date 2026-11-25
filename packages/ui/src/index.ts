@@ -1,6 +1,6 @@
 // Kamo editor, timeline and panels (React). It does not know where it runs (rule 1).
 // Only what the desktop app and the extension import; everything else stays internal.
-export { I18nProvider, useT } from './i18n.tsx'
+export { I18nProvider, useLocale, useT } from './i18n.tsx'
 export { Home } from './home/Home.tsx'
 export type { HomeProps } from './home/Home.tsx'
 export type { BrokenProjectData, ProjectCardData, ProjectListProps } from './home/ProjectList.tsx'
@@ -31,6 +31,9 @@ export { UpdateBanner } from './settings/UpdateBanner.tsx'
 export { Onboarding } from './onboarding/Onboarding.tsx'
 export { IntroSlides } from './onboarding/IntroSlides.tsx'
 export { languageSetting, systemLanguage } from './onboarding/language.ts'
+export type { LanguageSetting } from './onboarding/language.ts'
+export { LanguagePicker } from './onboarding/LanguagePicker.tsx'
+export { localeName } from './settings/Settings.tsx'
 export { formatAccelerator } from './settings/shortcut.ts'
 export type * from './settings/types.ts'
 export { CornerDecor } from './decor/Decor.tsx'

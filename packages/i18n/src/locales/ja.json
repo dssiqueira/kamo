@@ -736,7 +736,12 @@
     },
     "actionTitleRecording": "録画中。クリックで停止",
     "actionTitlePaused": "一時停止中。クリックで停止して保存",
-    "barTitle": "Kamo · 録画中"
+    "barTitle": "Kamo · 録画中",
+    "language": {
+      "body": "あとから「すべてのプロジェクト」ページでいつでも変更できます。",
+      "sameAsBrowser": "ブラウザと同じ",
+      "browser": "ブラウザの言語（{language}）"
+    }
   },
   "menu": {
     "file": "ファイル",

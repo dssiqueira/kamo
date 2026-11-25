@@ -736,7 +736,12 @@
     },
     "actionTitleRecording": "Recording. Click to stop",
     "actionTitlePaused": "Paused. Click to stop and save",
-    "barTitle": "Kamo · Recording"
+    "barTitle": "Kamo · Recording",
+    "language": {
+      "body": "You can change it any time on the All projects page.",
+      "sameAsBrowser": "Same as your browser",
+      "browser": "Browser language ({language})"
+    }
   },
   "menu": {
     "file": "File",

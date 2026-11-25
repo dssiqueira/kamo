@@ -736,7 +736,12 @@
     },
     "actionTitleRecording": "正在录制。单击停止",
     "actionTitlePaused": "已暂停。单击停止并保存",
-    "barTitle": "Kamo · 正在录制"
+    "barTitle": "Kamo · 正在录制",
+    "language": {
+      "body": "之后随时可以在“全部项目”页面更改。",
+      "sameAsBrowser": "与你的浏览器相同",
+      "browser": "浏览器语言（{language}）"
+    }
   },
   "menu": {
     "file": "文件",

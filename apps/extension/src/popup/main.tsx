@@ -3,6 +3,7 @@
 import { formatProjectDate, resolveLocale } from '@kamo/i18n'
 import {
   ExtensionPopup,
+  useLocale,
   useT,
   type PopupPhase,
   type PopupProject,
@@ -243,6 +244,7 @@ function openPage(path: string): void {
 
 function Popup() {
   const t = useT()
+  const uiLocale = useLocale()
   const desktopCard = useDesktopCard()
   const lowSpace = useLowSpace()
   const state = useBackgroundState()
@@ -309,7 +311,7 @@ function Popup() {
 
   const record = () => {
     if (!tab?.recordable) return
-    const locale = resolveLocale(navigator.languages)
+    const locale = resolveLocale([uiLocale])
     void send({
       type: 'record',
       tabId: tab.id,

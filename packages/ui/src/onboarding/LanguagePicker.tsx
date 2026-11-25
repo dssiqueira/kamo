@@ -15,6 +15,10 @@ export interface LanguagePickerProps {
   system: Locale | undefined
   /** Continue (button or Enter), with the language already on screen. */
   onContinue(choice: Locale): void
+  /** Line under the title; the desktop one points to Settings. */
+  body?: string | undefined
+  /** Tag on the system language's row; the extension says "browser". */
+  systemLabel?: string | undefined
 }
 
 type Greetings = Partial<Record<Locale, string>>
@@ -57,7 +61,7 @@ function isChoice(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && target.closest('[role="radio"]') !== null
 }
 
-export function LanguagePicker({ system, onContinue }: LanguagePickerProps) {
+export function LanguagePicker({ system, onContinue, body, systemLabel }: LanguagePickerProps) {
   const t = useT()
   const uiLocale = useLocale()
   const setLocale = useSetLocale()
@@ -139,7 +143,7 @@ export function LanguagePicker({ system, onContinue }: LanguagePickerProps) {
           <h1 id="onboarding-language-title" className="font-serif text-headline">
             {t('onboarding.language.title')}
           </h1>
-          <p className="text-body text-on-surface-muted">{t('onboarding.language.body')}</p>
+          <p className="text-body text-on-surface-muted">{body ?? t('onboarding.language.body')}</p>
         </div>
 
         <div
@@ -175,7 +179,7 @@ export function LanguagePicker({ system, onContinue }: LanguagePickerProps) {
                   </span>
                   {locale === system && (
                     <span lang={uiLocale} className="text-label text-on-surface-muted">
-                      {t('onboarding.language.system')}
+                      {systemLabel ?? t('onboarding.language.system')}
                     </span>
                   )}
                 </span>
