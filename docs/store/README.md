@@ -30,6 +30,13 @@ Made with Kamo itself on a demo page, in the store language, light theme:
 5. "All projects" with thumbnails and a playlist chip, and the "projects stay in this browser" line.
 
 Small promo tile (440×280): Kamo's head on the paper-cut green with "Record a tab. It's already edited."
+
+Ready in `images/` (JPEG, no alpha), made on 2026-11-25 from the built extension pages with a synthetic
+"Acme Studio" demo project and the illustrated chameleon as the webcam, English UI:
+`screenshot-1-record.jpg` (popup over the demo page), `screenshot-2-zoom.jpg` (editor inside a zoom),
+`screenshot-3-formats.jpg` (9:16 with the webcam split), `screenshot-4-export.jpg` (three formats at once),
+`screenshot-5-projects.jpg` (All projects) and `promo-tile-440x280.jpg`. The store icon is
+`apps/extension/public/icons/icon-128.png`.
 Video (E-06): a 30–45s recording of recording a tab with Kamo, exported with Kamo, uploaded to YouTube
 (unlisted) and linked in the listing.
 
@@ -41,5 +48,6 @@ Video (E-06): a 30–45s recording of recording a tab with Kamo, exported with K
 - [ ] Permission justifications (`permissions.md`) pasted
 - [ ] Data usage: no data collected; certify the three limited-use statements
 - [ ] Privacy policy URL (the site's page with `privacy.md`)
-- [ ] 5 screenshots + promo tile + video link
+- [x] 5 screenshots + promo tile (`images/`)
+- [ ] Video link (optional)
 - [ ] After approval: the same zip to Edge Add-ons
