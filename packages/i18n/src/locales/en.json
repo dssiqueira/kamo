@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "Record a tab and get a video that looks edited: automatic zoom on every click and a smooth cursor. Free, no account.",
+    "description": "Record a tab and get a video that looks edited: automatic zoom on every click, on a nice background. Free, no account.",
     "actionTitle": "Record this tab with Kamo",
     "commandStop": "Stop the recording",
     "popup": {

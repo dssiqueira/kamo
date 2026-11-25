@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "탭을 녹화하면 편집한 것 같은 영상이 나와요. 클릭할 때마다 자동 줌, 부드러운 커서. 무료, 계정 필요 없음.",
+    "description": "탭을 녹화하면 편집한 것 같은 영상이 나와요. 클릭할 때마다 자동 줌, 예쁜 배경까지. 무료, 계정 필요 없음.",
     "actionTitle": "Kamo로 이 탭 녹화",
     "commandStop": "녹화 중지",
     "popup": {

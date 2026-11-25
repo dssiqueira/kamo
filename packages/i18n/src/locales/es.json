@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "Graba una pestaña y obtén un video que parece editado: zoom automático en cada clic y cursor suave. Gratis, sin cuenta.",
+    "description": "Graba una pestaña y obtén un video que parece editado: zoom automático en cada clic, sobre un fondo bonito. Gratis, sin cuenta.",
     "actionTitle": "Grabar esta pestaña con Kamo",
     "commandStop": "Detener la grabación",
     "popup": {

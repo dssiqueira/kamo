@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "Enregistrez un onglet, obtenez une vidéo qui semble montée : zoom auto à chaque clic, curseur fluide. Gratuit, sans compte.",
+    "description": "Enregistrez un onglet, obtenez une vidéo qui semble montée : zoom auto à chaque clic, joli fond. Gratuit, sans compte.",
     "actionTitle": "Enregistrer cet onglet avec Kamo",
     "commandStop": "Arrêter l'enregistrement",
     "popup": {

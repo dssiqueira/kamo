@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "Nimm einen Tab auf und erhalte ein Video wie geschnitten: Auto-Zoom bei jedem Klick, flüssiger Cursor. Kostenlos, ohne Konto.",
+    "description": "Nimm einen Tab auf und erhalte ein Video wie geschnitten: Auto-Zoom bei jedem Klick, schöner Hintergrund. Kostenlos, ohne Konto.",
     "actionTitle": "Diesen Tab mit Kamo aufnehmen",
     "commandStop": "Aufnahme beenden",
     "popup": {

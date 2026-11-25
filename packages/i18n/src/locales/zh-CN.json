@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "录制标签页，得到像剪辑过的视频：每次点击自动缩放，光标平滑。免费，无需账号。",
+    "description": "录制标签页，得到像剪辑过的视频：每次点击自动缩放，配上好看的背景。免费，无需账号。",
     "actionTitle": "用 Kamo 录制此标签页",
     "commandStop": "停止录制",
     "popup": {

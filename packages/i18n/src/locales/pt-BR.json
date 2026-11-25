@@ -652,7 +652,7 @@
   },
   "extension": {
     "name": "Kamo",
-    "description": "Grave uma aba e receba um vídeo com cara de editado: zoom automático em cada clique e cursor suave. Grátis, sem conta.",
+    "description": "Grave uma aba e receba um vídeo com cara de editado: zoom automático em cada clique, sobre um fundo bonito. Grátis, sem conta.",
     "actionTitle": "Gravar esta aba com o Kamo",
     "commandStop": "Parar a gravação",
     "popup": {
