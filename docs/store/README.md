@@ -1,4 +1,8 @@
-# Chrome Web Store — Kamo extension (E-06)
+# Store listings
+
+The Microsoft Store listing of the desktop app lives in [`microsoft/`](microsoft/README.md). The rest of this folder is the Chrome Web Store:
+
+## Chrome Web Store — Kamo extension (E-06)
 
 Everything the store form asks for, kept next to the code so it changes with it. Nothing here is
 uploaded by hand-written scripts: the release workflow uploads the zip (`scripts/chrome-web-store.ts`)
