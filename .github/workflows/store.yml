@@ -11,7 +11,10 @@ name: Microsoft Store
 #   STORE_IDENTITY_NAME       Package/Identity/Name, e.g. 12345DSStudio.Kamo
 #   STORE_PUBLISHER           Package/Identity/Publisher, e.g. CN=A1B2C3D4-...
 #   STORE_PUBLISHER_NAME      Package/Properties/PublisherDisplayName, e.g. DS Studio
-# Without them the job stops with an error that names the missing one.
+# Without them the job stops with an error that names the missing one. Optional:
+#   STORE_DISPLAY_NAME        the app name in the package (Start menu, Settings → Apps). It must be
+#                             one of the names reserved in Partner Center (Manage app names);
+#                             without it the package uses appx.displayName ("Kamo").
 on:
   workflow_dispatch:
     inputs:
@@ -33,6 +36,7 @@ jobs:
       STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
       STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
       STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+      STORE_DISPLAY_NAME: ${{ vars.STORE_DISPLAY_NAME }}
     steps:
       - name: Check the inputs
         run: |
@@ -67,10 +71,13 @@ jobs:
       - name: 'Package (MSIX, unsigned: the Store signs it)'
         working-directory: apps/desktop
         run: |
+          display=()
+          if [ -n "$STORE_DISPLAY_NAME" ]; then display=("-c.appx.displayName=$STORE_DISPLAY_NAME"); fi
           pnpm exec electron-builder --win appx --publish never \
             "-c.appx.identityName=$STORE_IDENTITY_NAME" \
             "-c.appx.publisher=$STORE_PUBLISHER" \
-            "-c.appx.publisherDisplayName=$STORE_PUBLISHER_NAME"
+            "-c.appx.publisherDisplayName=$STORE_PUBLISHER_NAME" \
+            "${display[@]}"
       - name: Package size budget
         # MSIX compresses file by file, so it is ~35MB larger than the NSIS installer (D-039).
         run: node scripts/check-size.ts 170 apps/desktop/release/*.appx
