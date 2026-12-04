@@ -33,23 +33,41 @@ jobs:
         shell: bash
     env:
       VERSION: ${{ inputs.version }}
-      STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
-      STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
-      STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
-      STORE_DISPLAY_NAME: ${{ vars.STORE_DISPLAY_NAME }}
     steps:
+      # The repository variables are read here only; the trimmed values reach the other steps
+      # through GITHUB_ENV (a job-level env would win over them).
       - name: Check the inputs
+        env:
+          STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+          STORE_DISPLAY_NAME: ${{ vars.STORE_DISPLAY_NAME }}
         run: |
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::Version $VERSION is not <major>.<minor>.<patch>"
             exit 1
           fi
-          for name in STORE_IDENTITY_NAME STORE_PUBLISHER STORE_PUBLISHER_NAME; do
-            if [ -z "${!name}" ]; then
+          # Values pasted from Partner Center often carry a trailing newline, and Windows refuses
+          # to pass an argument with a line break to electron-builder's .cmd shim ("batch file
+          # arguments are invalid"). Trim them and hand the clean values to the next steps.
+          for name in STORE_IDENTITY_NAME STORE_PUBLISHER STORE_PUBLISHER_NAME STORE_DISPLAY_NAME; do
+            value="$(printf '%s' "${!name}" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            if [ -z "$value" ] && [ "$name" != STORE_DISPLAY_NAME ]; then
               echo "::error::Repository variable $name is not set (see the top of store.yml)"
               exit 1
             fi
+            echo "$name=$value" >> "$GITHUB_ENV"
           done
+          id="$(printf '%s' "$STORE_IDENTITY_NAME" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          if ! [[ "$id" =~ ^[A-Za-z0-9.-]{3,50}$ ]]; then
+            echo "::error::STORE_IDENTITY_NAME '$id' should be Package/Identity/Name from Partner Center (letters, digits, dots and hyphens)"
+            exit 1
+          fi
+          pub="$(printf '%s' "$STORE_PUBLISHER" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//')"
+          if [[ "$pub" != CN=* ]]; then
+            echo "::error::STORE_PUBLISHER should start with CN= (Package/Identity/Publisher in Partner Center)"
+            exit 1
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
