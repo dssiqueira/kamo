@@ -31,4 +31,4 @@ async def main():
             await pg.set_content(html); await pg.wait_for_timeout(200)
             await pg.screenshot(path=OUT+out+'.png')
         await b.close()
-asyncio.run(main())
+if __name__=="__main__": asyncio.run(main())

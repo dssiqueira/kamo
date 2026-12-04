@@ -2,6 +2,7 @@ import csv, sys
 sys.path.insert(0,'.')
 from listing import COMMON, L, SHOTS
 ROOT='kamo-store-listing'
+LOGOS={'StoreLogo720x1080':'poster-720x1080.png','StoreLogo1080x1080':'box-1080x1080.png','PromoImage1920x1080':'hero-1920x1080.png'}
 LOC=['en-us','pt-br','es-es','de-de','fr-fr','ja-jp','ko-kr','zh-cn']
 T,P,B='Text','Relative path (or URL to file in Partner Center)','True/False'
 rows=[('Description',2,T),('ReleaseNotes',3,T),('Title',4,T),('ShortTitle',5,T),('SortTitle',6,T),('VoiceTitle',7,T),
@@ -33,7 +34,7 @@ def val(field, loc):
         i=int(field[24:])-1; return d['Captions'][i] if i<len(d['Captions']) else ''
     if field.startswith('SearchTerm'):
         return d['SearchTerms'][int(field[10:])-1]
-    if field.startswith('DesktopScreenshot'):
+    if field.startswith('DesktopScreenshot') or field in LOGOS:
         return default(field)
     return ''
 def default(field):
@@ -41,6 +42,7 @@ def default(field):
     if field.startswith('DesktopScreenshot') and 'Caption' not in field:
         i=int(field[17:])-1; return f'{ROOT}/screenshots/{SHOTS[i]}' if i<len(SHOTS) else ''
     if field=='OverrideLogosForWin10': return 'False'
+    if field in LOGOS: return f'{ROOT}/logos/{LOGOS[field]}'
     return ''
 
 # limits
