@@ -14,13 +14,18 @@ name: Microsoft Store
 # Without them the job stops with an error that names the missing one. Optional:
 #   STORE_DISPLAY_NAME        the app name in the package (Start menu, Settings → Apps). It must be
 #                             one of the names reserved in Partner Center (Manage app names);
-#                             without it the package uses appx.displayName ("Kamo").
+#                             without it the package uses appx.displayName ("Kamo"). The run's
+#                             display_name input, when filled, wins over it.
 on:
   workflow_dispatch:
     inputs:
       version:
         description: 'Version in the package, e.g. 0.1.0 (the Store needs a higher one on every submission)'
         required: true
+      display_name:
+        description: 'App name in the package, one of the names reserved in Partner Center (empty: the STORE_DISPLAY_NAME variable, else "Kamo")'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -41,7 +46,7 @@ jobs:
           STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
           STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
           STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
-          STORE_DISPLAY_NAME: ${{ vars.STORE_DISPLAY_NAME }}
+          STORE_DISPLAY_NAME: ${{ inputs.display_name || vars.STORE_DISPLAY_NAME }}
         run: |
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::Version $VERSION is not <major>.<minor>.<patch>"
